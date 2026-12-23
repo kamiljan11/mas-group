@@ -9,6 +9,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 - `docs/ARCHITECTURE.md`, `docs/adr/0001-public-repo-is-a-reference-not-the-source.md`, `LICENSE`, `docs/GLOSSARY.md`, `.github/pull_request_template.md`
 
 ### Changed
+- README, RUNBOOK, ARCHITECTURE, GLOSSARY: bez adresu platformy, bo właściciel nie używa już tej domeny; platforma jest wewnętrzna
 - README/RUNBOOK: link "Live" poprawiony na `https://www.masgroup.is` — golo `masgroup.is` (bez www) nie ma nasluchu HTTPS (curl -v: connection timeout), tylko `http://` robi redirect na `www`
 - `docs/RUNBOOK.md` wypelniony realnymi danymi (healthcheck, kontakty) zamiast szablonowych `[...]`
 

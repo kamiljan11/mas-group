@@ -13,8 +13,7 @@ Zero zależności. Same pliki Markdown + workflow GitHub Actions — jak w `READ
 
 ## Co wiadomo o żywym produkcie (publicznie, bez zaglądania w kod)
 
-Z README (zweryfikowane `curl https://www.masgroup.is` -> 200, treść strony zawiera "MAS
-Group"): platforma B2B — kalkulatory cen per linia produktowa, pipeline oferta-do-zamówienia
+Z README: platforma B2B — kalkulatory cen per linia produktowa, pipeline oferta-do-zamówienia
 (13 etapów), zarządzanie prowizjami, dostęp wg roli (klient/handlowiec/admin), workflow
 logistyczny z SMS (Twilio) i mailem. Stack deklarowany w README: React, TypeScript, Supabase,
 Vercel, Google Apps Script, Twilio, n8n — **ten agent nie miał dostępu do kodu w
@@ -22,12 +21,7 @@ Vercel, Google Apps Script, Twilio, n8n — **ten agent nie miał dostępu do ko
 README produktu, nie zweryfikowany fakt z kodu**. Szczegóły implementacji (schemat danych,
 RLS, logika prowizji) [NIEPEWNE — nie widoczne z tego repo].
 
-**Uwaga o domenie:** `https://masgroup.is` (bez `www`) nie ma nasłuchu HTTPS (connection
-timeout, zweryfikowane `curl -v`) — `http://masgroup.is` robi redirect 301 na
-`http://www.masgroup.is`, który dopiero serwuje 200 po HTTPS. README linkuje wersję z `www`.
-Jeśli ktoś wklei gołe `masgroup.is` do przeglądarki z wymuszonym HTTPS, dostanie błąd połączenia
-— warto to naprawić po stronie hostingu (certyfikat/redirect na apeksie), ale to zmiana
-infrastruktury produktu, poza zakresem tego repo.
+Platforma jest systemem wewnętrznym i nie ma publicznego adresu (od 2026-12).
 
 ## Przepływ (to repo, nie produkt)
 
@@ -35,13 +29,13 @@ infrastruktury produktu, poza zakresem tego repo.
 flowchart LR
   DEV[Kamil / agent] -->|PR na chore/pg-v3-github-ready| REPO[mas-group]
   REPO -->|push/PR| CI[quality.yml: gitleaks + semgrep]
-  CZYTELNIK[Ktos ogladajacy portfolio] -->|klik Live| PROD["www.masgroup.is (kod w maskalkulator, prywatny)"]
+  CZYTELNIK[Ktos ogladajacy portfolio] -->|czyta| REPO
 ```
 
 ## Gdzie jest…
 
 - **kod aplikacji**: nie w tym repo — w `maskalkulator` (patrz README), poza zasięgiem tego audytu
-- **dowod, ze produkt zyje**: `docs/RUNBOOK.md` (`curl -I https://www.masgroup.is`)
+- **stan produktu**: sprawdza właściciel od środka (`docs/RUNBOOK.md`)
 - **decyzja o rozdziale repo publiczne / kod prywatny**: `docs/adr/0001-public-repo-is-a-reference-not-the-source.md`
 
 ## Decyzje nieodwracalne

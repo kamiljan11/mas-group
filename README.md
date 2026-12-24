@@ -2,7 +2,7 @@
 
 [![Quality Gate](https://github.com/kamiljan11/mas-group/actions/workflows/quality.yml/badge.svg)](https://github.com/kamiljan11/mas-group/actions/workflows/quality.yml)
 
-**Status:** production · **Built & operated by** [Kamil Jan](https://kamiljan.com)
+**Status:** built for MAS Group, source private · **Built by** [Kamil Jan](https://kamiljan.com)
 
 A custom B2B operations platform running across MAS Group's verticals — **auto parts, print and logistics** — in Iceland.
 
@@ -34,7 +34,7 @@ content; the npm-based steps (lint/typecheck/test/build) no-op here (`if: hashFi
 because there's no application code in this repo to run them on.
 
 ## Source
-Application source: [`maskalkulator`](https://github.com/kamiljan11/maskalkulator) — proprietary operational code; access may be restricted. This repository is the public write-up.
+The application source is private. This repository is the public write-up.
 
 ## Licence
 
